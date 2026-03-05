@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Crawl Report — athenssailing.gr</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%); padding: 40px; border-bottom: 1px solid #334155; }
+  .header h1 { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .header .meta { color: #94a3b8; font-size: 0.9rem; }
+  .header .meta span { margin-right: 24px; }
+  .container { max-width: 1400px; margin: 0 auto; padding: 32px 40px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .stat-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; text-align: center; }
+  .stat-card .number { font-size: 2.5rem; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+  .stat-card .label { font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-card.red { border-color: #ef4444; }
+  .stat-card.red .number { color: #ef4444; }
+  .stat-card.orange { border-color: #f59e0b; }
+  .stat-card.orange .number { color: #f59e0b; }
+  .stat-card.green { border-color: #10b981; }
+  .stat-card.green .number { color: #10b981; }
+  .stat-card.blue { border-color: #3b82f6; }
+  .stat-card.blue .number { color: #3b82f6; }
+  .stat-card.gray { border-color: #475569; }
+  .stat-card.gray .number { color: #94a3b8; }
+  section { margin-bottom: 40px; }
+  section h2 { font-size: 1.2rem; font-weight: 600; color: #f1f5f9; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #334155; display: flex; align-items: center; gap: 10px; }
+  section h2 .count { background: #334155; border-radius: 20px; padding: 2px 10px; font-size: 0.8rem; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { background: #1e293b; color: #94a3b8; text-align: left; padding: 10px 12px; font-weight: 500; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; border-bottom: 1px solid #334155; }
+  td { padding: 10px 12px; border-bottom: 1px solid #1e293b; vertical-align: top; word-break: break-word; }
+  tr:hover td { background: #1e293b; }
+  .url-cell { max-width: 400px; }
+  .url-cell a { color: #60a5fa; text-decoration: none; font-size: 0.82rem; }
+  .url-cell a:hover { color: #93c5fd; text-decoration: underline; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+  .badge-200 { background: #064e3b; color: #10b981; }
+  .badge-3xx { background: #451a03; color: #f59e0b; }
+  .badge-404 { background: #450a0a; color: #ef4444; }
+  .badge-5xx { background: #3b0764; color: #c084fc; }
+  .badge-err { background: #1c1917; color: #78716c; }
+  .issue-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; margin: 2px; }
+  .issue-error { background: #450a0a; color: #fca5a5; border: 1px solid #ef4444; }
+  .issue-warn { background: #422006; color: #fcd34d; border: 1px solid #d97706; }
+  .issue-info { background: #0c1a2e; color: #93c5fd; border: 1px solid #3b82f6; }
+  .issues-cell { max-width: 500px; }
+  .tag-warn { color: #f59e0b; }
+  .tag-err { color: #ef4444; }
+  .tag-ok { color: #10b981; }
+  .time { color: #94a3b8; font-size: 0.82rem; }
+  .time.slow { color: #ef4444; }
+  .section-note { color: #64748b; font-size: 0.82rem; margin-top: 8px; margin-bottom: 12px; }
+  .all-clear { background: #052e16; border: 1px solid #10b981; border-radius: 8px; padding: 16px; color: #6ee7b7; font-size: 0.9rem; }
+  .dup-block { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .dup-block .dup-value { font-size: 0.82rem; color: #94a3b8; margin-bottom: 8px; font-style: italic; }
+  .dup-block .dup-url { font-size: 0.8rem; color: #60a5fa; display: block; margin: 2px 0; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .tab-btn { background: #1e293b; border: 1px solid #334155; color: #94a3b8; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+  .tab-btn:hover, .tab-btn.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+  #search-box { width: 100%; max-width: 400px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 10px 16px; color: #e2e8f0; font-size: 0.9rem; margin-bottom: 20px; }
+  #search-box::placeholder { color: #475569; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.8rem; }
+  .legend-item { display: flex; align-items: center; gap: 6px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🕷️ SEO Crawl Report</h1>
+  <div class="meta">
+    <span>🌐 athenssailing.gr</span>
+    <span>📅 05/03/2026, 10:04:26</span>
+    <span>🔍 121 URLs crawled</span>
+    <span>⚙️ AISquad Technical Audit</span>
+  </div>
+</div>
+<div class="container">
+
+  <!-- Summary Cards -->
+  <div class="summary-grid">
+    <div class="stat-card green"><div class="number">121</div><div class="label">Total URLs</div></div>
+    <div class="stat-card green"><div class="number">121</div><div class="label">200 OK</div></div>
+    <div class="stat-card green"><div class="number">0</div><div class="label">404 Errors</div></div>
+    <div class="stat-card green"><div class="number">0</div><div class="label">Redirects</div></div>
+    <div class="stat-card gray"><div class="number">0</div><div class="label">5xx Errors</div></div>
+    <div class="stat-card green"><div class="number">0</div><div class="label">Missing Titles</div></div>
+    <div class="stat-card orange"><div class="number">12</div><div class="label">Missing Meta Desc</div></div>
+    <div class="stat-card orange"><div class="number">22</div><div class="label">Missing H1</div></div>
+    <div class="stat-card green"><div class="number">0</div><div class="label">Duplicate Titles</div></div>
+    <div class="stat-card orange"><div class="number">1</div><div class="label">Duplicate Meta Desc</div></div>
+    <div class="stat-card green"><div class="number">0</div><div class="label">Slow Pages (&gt;3s)</div></div>
+    <div class="stat-card green"><div class="number">0</div><div class="label">Thin Content</div></div>
+  </div>
+
+  <!-- Search -->
+  <input type="text" id="search-box" placeholder="🔍 Filter URLs..." oninput="filterRows(this.value)">
+
+  <!-- 404 Errors -->
+  <section id="sec-404">
+    <h2>🔴 404 Not Found <span class="count">0</span></h2>
+    <div class="all-clear">✅ No 404 errors found. Great!</div>
+  </section>
+
+  <!-- 5xx Errors -->
+  <section id="sec-5xx">
+    <h2>🔴 5xx Server Errors <span class="count">0</span></h2>
+    <div class="all-clear">✅ No server errors found.</div>
+  </section>
+
+  <!-- Redirects -->
+  <section id="sec-redirects">
+    <h2>🟡 Redirects <span class="count">0</span></h2>
+    <div class="all-clear">✅ No redirect issues.</div>
+  </section>
+
+  <!-- All Pages -->
+  <section id="sec-all">
+    <h2>📋 All Crawled Pages <span class="count">121</span></h2>
+    <div class="legend">
+      <div class="legend-item"><span class="badge badge-200">200</span> OK</div>
+      <div class="legend-item"><span class="badge badge-3xx">3xx</span> Redirect</div>
+      <div class="legend-item"><span class="badge badge-404">404</span> Not Found</div>
+      <div class="legend-item"><span class="badge badge-5xx">5xx</span> Server Error</div>
+    </div>
+    <div class="table-wrap"><table>
+    <thead><tr><th>URL</th><th>Status</th><th>Title</th><th>Meta Desc</th><th>H1</th><th>Words</th><th>Time</th><th>Issues</th></tr></thead>
+    <tbody>
+    
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr" target="_blank">/</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Athens Sailing - Sail your Soul</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Sail the Athens Riviera with Athens Sailing. Luxury cruises,…</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Sail Your Soul.</td>
+      <td class="time" style="">1388</td>
+      <td class="time ">258ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">12 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/the-team" target="_blank">/the-team</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">The Team - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Meet the expert crew of Athens Sailing. Passionate professio…</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ The Team</td>
+      <td class="time" style="">997</td>
+      <td class="time ">59ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too short (25 chars)</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/destinations" target="_blank">/destinations</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Destinations - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Discover stunning destinations with Athens Sailing. From Ath…</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Destinations</td>
+      <td class="time" style="">827</td>
+      <td class="time ">222ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too short (29 chars)</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/the-fleet" target="_blank">/the-fleet</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">The Fleet - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Choose from our top-tier fleet at Athens Sailing. Luxury yac…</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ The Fleet</td>
+      <td class="time" style="">851</td>
+      <td class="time ">204ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too short (26 chars)</span> <span class="issue-badge issue-warn">4 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/experiences" target="_blank">/experiences</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Experiences - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Unforgettable sailing experiences await! Private cruises, ro…</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Experiences</td>
+      <td class="time" style="">789</td>
+      <td class="time ">71ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too short (28 chars)</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/gallery" target="_blank">/gallery</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Gallery - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">See breathtaking moments from Athens Sailing adventures. Exp…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">872</td>
+      <td class="time ">52ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too short (24 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">9 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/blog" target="_blank">/blog</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Blog - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Sailing tips, destination guides, and the latest updates fro…</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Blog</td>
+      <td class="time" style="">973</td>
+      <td class="time ">82ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too short (21 chars)</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/contact" target="_blank">/contact</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Contact - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Plan your dream sailing trip with Athens Sailing. Contact us…</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Contact</td>
+      <td class="time" style="">846</td>
+      <td class="time ">63ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too short (24 chars)</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/book-now" target="_blank">/book-now</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Book Now - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Book your private sailing cruise with Athens Sailing and exp…</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Book Now</td>
+      <td class="time" style="">849</td>
+      <td class="time ">47ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too short (25 chars)</span> <span class="issue-badge issue-warn">Meta description too long (165 chars)</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/lagoon-45-catamaran" target="_blank">/lagoon-45-catamaran</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">LAGOON 45 CATAMARAN - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Set sail on the luxurious Lagoon 45ft catamaran with up to 1…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">825</td>
+      <td class="time ">54ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">9 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/seafighter-rib-30ft-summer" target="_blank">/seafighter-rib-30ft-summer</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Seafighter RIB 30ft- Summer - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Experience high-speed exploration with the Rock 30ft RIB boa…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">838</td>
+      <td class="time ">283ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">9 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/princess-46-ft-motor-yacht" target="_blank">/princess-46-ft-motor-yacht</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Princess 46 ft - Motor Yacht - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Experience high-speed exploration with the Rock 30ft RIB boa…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">805</td>
+      <td class="time ">262ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">6 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/cranchi-40-motor-yacht" target="_blank">/cranchi-40-motor-yacht</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">CRANCHI 40 MOTOR YACHT - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Discover the Athenian coastline in style on the Cranchi 40ft…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">830</td>
+      <td class="time ">246ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/azimut-58-ft-motor-yacht" target="_blank">/azimut-58-ft-motor-yacht</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Azimut 58 ft - Motor Yacht - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Experience high-speed exploration with the Rock 30ft RIB boa…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">818</td>
+      <td class="time ">68ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">8 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/2026/02/28/is-a-catamaran-cruise-in-athens-really-worth-it-in-2026" target="_blank">/2026/02/28/is-a-catamaran-cruise-in-athens-really-worth-it-in-2026</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Is a Catamaran Cruise in Athens Worth It in 2026?</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Thinking about sailing the Athens Riviera? Discover who it’s…</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Is a Catamaran Cruise in Athens Really W</td>
+      <td class="time" style="">1797</td>
+      <td class="time ">47ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/2026/02/10/5-1-reasons-not-to-sail-with-a-catamaran-in-athens" target="_blank">/2026/02/10/5-1-reasons-not-to-sail-with-a-catamaran-in-athens</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">5 + 1 Reasons Not to Sail with a Catamaran in Athe…</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ 5 + 1 Reasons Not to Sail with a Catamar</td>
+      <td class="time" style="">1074</td>
+      <td class="time ">62ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (69 chars)</span> <span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/2026/02/03/the-ultimate-luxury-family-travel-experience-in-athens" target="_blank">/2026/02/03/the-ultimate-luxury-family-travel-experience-in-athens</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">The Ultimate Luxury Family Travel Experience in At…</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ The Ultimate Luxury Family Travel Experi</td>
+      <td class="time" style="">1094</td>
+      <td class="time ">66ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (71 chars)</span> <span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/faq" target="_blank">/faq</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">FAQ - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ FAQ</td>
+      <td class="time" style="">1233</td>
+      <td class="time ">56ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too short (20 chars)</span> <span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-info">Missing OG image</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/privacy-policy" target="_blank">/privacy-policy</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Privacy Policy - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Privacy Policy</td>
+      <td class="time" style="">1873</td>
+      <td class="time ">46ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-info">Missing OG image</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/cookies-policy" target="_blank">/cookies-policy</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Cookies policy - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Cookies policy</td>
+      <td class="time" style="">998</td>
+      <td class="time ">58ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-info">Missing OG image</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/destinations/athens-riviera-catamaran-half-day-cruise" target="_blank">/destinations/athens-riviera-catamaran-half-day-cruise</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Athens Riviera Catamaran Half Day Cruise - Athens …</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Enjoy a semi-private Athens Riviera catamaran cruise, explor…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">1092</td>
+      <td class="time ">52ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Meta description too long (165 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/destinations/athens-riviera-catamaran-half-day-or-full-day-cruise" target="_blank">/destinations/athens-riviera-catamaran-half-day-or-full-day-cruise</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Athens Riviera Catamaran Half Day or Full Day Crui…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Experience luxury with a private Athens Riviera catamaran cr…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">1099</td>
+      <td class="time ">45ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (69 chars)</span> <span class="issue-badge issue-warn">Meta description too long (161 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/destinations/athens-riviera-motor-yacht-half-day-cruise" target="_blank">/destinations/athens-riviera-motor-yacht-half-day-cruise</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Athens Riviera Motor Yacht Half Day Cruise - Athen…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Set sail on a private Athens Riviera motor yacht cruise. Dis…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">1081</td>
+      <td class="time ">71ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/destinations/athens-riviera-cape-sounio-motor-yacht-full-day-cruise" target="_blank">/destinations/athens-riviera-cape-sounio-motor-yacht-full-day-cruise</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Athens Riviera & Cape Sounio Motor Yacht Full Day …</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Combine luxury and history on a full-day Athens Riviera & Ca…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">1145</td>
+      <td class="time ">65ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (73 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/destinations/aigina-moni-agistri-motor-yacht-cruise-8-9hours" target="_blank">/destinations/aigina-moni-agistri-motor-yacht-cruise-8-9hours</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Aigina - Moni- Agistri Motor Yacht Cruise (8/9hour…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Explore the Saronic Islands on a private motor yacht cruise …</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">1146</td>
+      <td class="time ">46ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (69 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/destinations/private-rib-boat-cruise" target="_blank">/destinations/private-rib-boat-cruise</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Private Rib Boat Cruise - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Enjoy a high-speed private Rib Boat cruise along the Athens …</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">1188</td>
+      <td class="time ">67ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/destinations/sea-transfers-with-a-rib-boat" target="_blank">/destinations/sea-transfers-with-a-rib-boat</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Sea Transfers with a RIB Boat - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Fast and luxurious sea transfers with a Rib Boat to nearby i…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">1029</td>
+      <td class="time ">61ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/destinations/bespoke-cruise-designed-just-for-you" target="_blank">/destinations/bespoke-cruise-designed-just-for-you</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Bespoke Cruise , Designed Just for you - Athens Sa…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Create your dream sailing experience with a bespoke Athens c…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">1050</td>
+      <td class="time ">55ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/DJI_20250406124358_0449_D.jpg" target="_blank">/wp-content/uploads/2026/01/DJI_20250406124358_0449_D.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">390ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/DJI_20250406132033_0456_D.jpg" target="_blank">/wp-content/uploads/2026/01/DJI_20250406132033_0456_D.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">495ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/DJI_20250406132252_0459_D.jpg" target="_blank">/wp-content/uploads/2026/01/DJI_20250406132252_0459_D.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">164ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_drone-221.jpg" target="_blank">/wp-content/uploads/2026/01/greygoose_drone-221.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">305ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_fx3-37-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/greygoose_fx3-37-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">187ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_fx3-40-1-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/greygoose_fx3-40-1-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">219ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_fx3-49-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/greygoose_fx3-49-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">123ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_fx3-65-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/greygoose_fx3-65-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">157ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/IMG_0273.jpg" target="_blank">/wp-content/uploads/2026/01/IMG_0273.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">303ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-01.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-01.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">94ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-02.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-02.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">84ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-03.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-03.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">88ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-04.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-04.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">60ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-05.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-05.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">266ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-06.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-06.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">260ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-07.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-07.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">68ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-08.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-08.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">73ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-09.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-09.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">77ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-10.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-10.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">77ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-11.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-11.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">62ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-12.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-12.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">67ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-13.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-13.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">78ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-14.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-14.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">76ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-15.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-15.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">74ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-16.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-16.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">75ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-gallery-17.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-gallery-17.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">258ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/experiences/wedding-proposal-in-athens-say-yes-in-the-most-breathtaking-way" target="_blank">/experiences/wedding-proposal-in-athens-say-yes-in-the-most-breathtaking-way</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Wedding Proposal in Athens: Say "Yes" in the Most …</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Create a magical moment with a private wedding proposal at s…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">901</td>
+      <td class="time ">267ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (84 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/experiences/bachelor-bachelorette-party-in-athens-the-ultimate-yacht-experience" target="_blank">/experiences/bachelor-bachelorette-party-in-athens-the-ultimate-yacht-experience</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Bachelor & Bachelorette Party in Athens: The Ultim…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Celebrate your bachelor or bachelorette party on a private y…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">881</td>
+      <td class="time ">65ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (88 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/experiences/birthday-party-at-sea-celebrate-in-style-in-the-athenian-riviera" target="_blank">/experiences/birthday-party-at-sea-celebrate-in-style-in-the-athenian-riviera</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Birthday Party at Sea: Celebrate in Style in the A…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Host your birthday party at sea with Athens Sailing. Private…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">871</td>
+      <td class="time ">50ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (83 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/experiences/corporate-events-in-athens-business-meets-luxury-at-sea" target="_blank">/experiences/corporate-events-in-athens-business-meets-luxury-at-sea</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Corporate Events in Athens: Business Meets Luxury …</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Impress clients or reward your team with tailored corporate …</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">871</td>
+      <td class="time ">70ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (73 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/experiences/yoga-meditation-retreat-at-sea-reconnect-recharge-renew-in-athens" target="_blank">/experiences/yoga-meditation-retreat-at-sea-reconnect-recharge-renew-in-athens</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Yoga & Meditation Retreat at Sea: Reconnect, Recha…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Relax and rejuvenate with a yoga and meditation retreat at s…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">872</td>
+      <td class="time ">68ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (87 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/experiences/massage-day-at-sea-pure-relaxation-ultimate-luxury-in-athens" target="_blank">/experiences/massage-day-at-sea-pure-relaxation-ultimate-luxury-in-athens</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Massage Day at Sea: Pure Relaxation, Ultimate Luxu…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Experience ultimate relaxation with a private massage day at…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">890</td>
+      <td class="time ">64ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (79 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/experiences/beauty-spa-cruise-in-athens-glow-unwind-at-sea" target="_blank">/experiences/beauty-spa-cruise-in-athens-glow-unwind-at-sea</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Beauty & Spa Cruise in Athens: Glow & Unwind at Se…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Indulge in a luxury beauty & spa cruise in Athens. Pamper yo…</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">863</td>
+      <td class="time ">53ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (68 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/experiences/divorce-party-on-a-boat-set-sail-for-a-fresh-start" target="_blank">/experiences/divorce-party-on-a-boat-set-sail-for-a-fresh-start</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Divorce Party on a Boat! - Set Sail for a Fresh St…</td>
+      <td style="font-size:0.75rem;color:#94a3b8">Celebrate your fresh start with a unique divorce party on a …</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">897</td>
+      <td class="time ">70ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (70 chars)</span> <span class="issue-badge issue-warn">Meta description too long (190 chars)</span> <span class="issue-badge issue-error">Missing H1 tag</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/2025/03/20/athens-bachelor-bachelorette-parties-why-a-boat-cruise-is-a-game-changer" target="_blank">/2025/03/20/athens-bachelor-bachelorette-parties-why-a-boat-cruise-is-a-game-changer</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Athens Bachelor/Bachelorette Parties: Why a Boat C…</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Athens Bachelor/Bachelorette Parties: Wh</td>
+      <td class="time" style="">1136</td>
+      <td class="time ">47ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (90 chars)</span> <span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-warn">1 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/2025/02/21/5-reasons-why-sailing-in-athens-should-be-on-your-bucket-list-3" target="_blank">/2025/02/21/5-reasons-why-sailing-in-athens-should-be-on-your-bucket-list-3</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">5 Instagrammable Spots in Athens: Strike a Pose! -…</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ 5 Instagrammable Spots in Athens: Strike</td>
+      <td class="time" style="">1290</td>
+      <td class="time ">58ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (65 chars)</span> <span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/2025/02/12/must-do-in-athens-a-blend-of-ancient-wonders-and-modern-delights" target="_blank">/2025/02/12/must-do-in-athens-a-blend-of-ancient-wonders-and-modern-delights</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Must-Do in Athens: A Blend of Ancient Wonders and …</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Must-Do in Athens: A Blend of Ancient Wo</td>
+      <td class="time" style="">1563</td>
+      <td class="time ">78ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (82 chars)</span> <span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_drone-218-scaled.jpeg" target="_blank">/wp-content/uploads/2026/01/greygoose_drone-218-scaled.jpeg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">226ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_drone-215-scaled.jpeg" target="_blank">/wp-content/uploads/2026/01/greygoose_drone-215-scaled.jpeg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">237ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_drone-216-scaled.jpeg" target="_blank">/wp-content/uploads/2026/01/greygoose_drone-216-scaled.jpeg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">185ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_drone-229-scaled.jpeg" target="_blank">/wp-content/uploads/2026/01/greygoose_drone-229-scaled.jpeg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">176ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_drone-246-scaled.jpeg" target="_blank">/wp-content/uploads/2026/01/greygoose_drone-246-scaled.jpeg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">291ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_fx3-40-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/greygoose_fx3-40-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">145ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_fx3-56-scaled.jpeg" target="_blank">/wp-content/uploads/2026/01/greygoose_fx3-56-scaled.jpeg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">152ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/greygoose_fx3-64-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/greygoose_fx3-64-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">97ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Cranchi-2.jpeg" target="_blank">/wp-content/uploads/2025/02/Cranchi-2.jpeg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">121ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Cranchi-1.jpeg" target="_blank">/wp-content/uploads/2025/02/Cranchi-1.jpeg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">107ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Cranchi-6.jpg" target="_blank">/wp-content/uploads/2025/02/Cranchi-6.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">87ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Cranchi-4.jpg" target="_blank">/wp-content/uploads/2025/02/Cranchi-4.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">131ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Cranchi-3.jpg" target="_blank">/wp-content/uploads/2025/02/Cranchi-3.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">83ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/IMG_6073.jpg" target="_blank">/wp-content/uploads/2025/02/IMG_6073.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">54ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/IMG_6074.jpg" target="_blank">/wp-content/uploads/2025/02/IMG_6074.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">79ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/IMG_6072.jpg" target="_blank">/wp-content/uploads/2025/02/IMG_6072.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">97ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/PRINCESS-1-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/PRINCESS-1-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">221ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/PRINCESS1-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/PRINCESS1-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">197ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/PRINCESS2-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/PRINCESS2-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">206ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/PRINCESS3-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/PRINCESS3-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">307ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/PRINCESS4-scaled.jpg" target="_blank">/wp-content/uploads/2026/01/PRINCESS4-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">229ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/04/1ab5cd59-37d2-4422-83d7-84b01b2d99a3.jpg" target="_blank">/wp-content/uploads/2025/04/1ab5cd59-37d2-4422-83d7-84b01b2d99a3.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">102ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/04/9c54906f-a28d-4f78-b723-0178fe7fd6ef.jpg" target="_blank">/wp-content/uploads/2025/04/9c54906f-a28d-4f78-b723-0178fe7fd6ef.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">75ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/04/57B8C151-E3CA-4C18-94BB-82B37C452461-scaled.jpg" target="_blank">/wp-content/uploads/2025/04/57B8C151-E3CA-4C18-94BB-82B37C452461-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">140ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/04/98ce6ba5-cd0a-49db-adf5-ced6732617d6-2.jpg" target="_blank">/wp-content/uploads/2025/04/98ce6ba5-cd0a-49db-adf5-ced6732617d6-2.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">87ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/04/97DB9EFF-C944-412D-AB38-62892A71CA32.jpg" target="_blank">/wp-content/uploads/2025/04/97DB9EFF-C944-412D-AB38-62892A71CA32.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">56ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/04/433dd539-a5d4-46b7-b9f6-8d695baf9efe.jpg" target="_blank">/wp-content/uploads/2025/04/433dd539-a5d4-46b7-b9f6-8d695baf9efe.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">75ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/04/b2364b91-ca92-4635-bdde-a8f36a8a580d.jpg" target="_blank">/wp-content/uploads/2025/04/b2364b91-ca92-4635-bdde-a8f36a8a580d.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">112ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/04/051CE1D6-9A77-4434-9074-5B015982927D-2-scaled.jpg" target="_blank">/wp-content/uploads/2025/04/051CE1D6-9A77-4434-9074-5B015982927D-2-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">201ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/category/blog" target="_blank">/category/blog</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Blog Archives - Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Blog</td>
+      <td class="time" style="">1385</td>
+      <td class="time ">48ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-warn">2 image(s) missing alt text</span> <span class="issue-badge issue-info">Missing OG image</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/2024/01/28/5-reasons-why-sailing-in-athens-should-be-on-your-bucket-list" target="_blank">/2024/01/28/5-reasons-why-sailing-in-athens-should-be-on-your-bucket-list</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">5 Reasons Why Sailing in Athens Should Be on Your …</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ 5 Reasons Why Sailing in Athens Should B</td>
+      <td class="time" style="">1173</td>
+      <td class="time ">74ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-warn">Title too long (78 chars)</span> <span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/IMG_5718.webp" target="_blank">/wp-content/uploads/2026/01/IMG_5718.webp</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">71ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/IMG_5719.webp" target="_blank">/wp-content/uploads/2026/01/IMG_5719.webp</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">64ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/IMG_5721.webp" target="_blank">/wp-content/uploads/2026/01/IMG_5721.webp</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">58ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/IMG_5722.webp" target="_blank">/wp-content/uploads/2026/01/IMG_5722.webp</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">55ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/IMG_5723.webp" target="_blank">/wp-content/uploads/2026/01/IMG_5723.webp</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">67ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/IMG_5724.webp" target="_blank">/wp-content/uploads/2026/01/IMG_5724.webp</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">64ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2026/01/IMG_5725.webp" target="_blank">/wp-content/uploads/2026/01/IMG_5725.webp</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">60ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-sailing-explore-1.jpg" target="_blank">/wp-content/uploads/2025/02/athens-sailing-explore-1.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">112ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Image-2-1.jpg" target="_blank">/wp-content/uploads/2025/02/Image-2-1.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">108ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/catamaran.jpg" target="_blank">/wp-content/uploads/2025/02/catamaran.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">105ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Image-0.jpg" target="_blank">/wp-content/uploads/2025/02/Image-0.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">115ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Image-2-2.jpg" target="_blank">/wp-content/uploads/2025/02/Image-2-2.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">74ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/aigina-moni-agistri-motor-yacht-cruise-8-9hours-2.jpg" target="_blank">/wp-content/uploads/2025/02/aigina-moni-agistri-motor-yacht-cruise-8-9hours-2.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">71ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Athens-Riviera-Cape-Sounio-Motor-Yacht-Full-Day-Cruise-3.jpg" target="_blank">/wp-content/uploads/2025/02/Athens-Riviera-Cape-Sounio-Motor-Yacht-Full-Day-Cruise-3.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">86ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Athens-Riviera-Cape-Sounio-Motor-Yacht-Full-Day-Cruise-2.jpg" target="_blank">/wp-content/uploads/2025/02/Athens-Riviera-Cape-Sounio-Motor-Yacht-Full-Day-Cruise-2.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">70ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Athens-Riviera-Cape-Sounio-Motor-Yacht-Full-Day-Cruise-1.jpg" target="_blank">/wp-content/uploads/2025/02/Athens-Riviera-Cape-Sounio-Motor-Yacht-Full-Day-Cruise-1.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">65ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-riviera-motor-yacht-half-day-cruise-1.jpg" target="_blank">/wp-content/uploads/2025/02/athens-riviera-motor-yacht-half-day-cruise-1.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">88ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/athens-riviera-motor-yacht-half-day-cruise-0.jpg" target="_blank">/wp-content/uploads/2025/02/athens-riviera-motor-yacht-half-day-cruise-0.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">76ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/asailing-gallery-16.jpg" target="_blank">/wp-content/uploads/2025/02/asailing-gallery-16.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">73ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/pelayo-arbues-B1gDa1LjMG4-unsplash.jpg" target="_blank">/wp-content/uploads/2025/02/pelayo-arbues-B1gDa1LjMG4-unsplash.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">110ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/aigina-moni-agistri-motor-yacht-cruise-8-9hours-3.jpg" target="_blank">/wp-content/uploads/2025/02/aigina-moni-agistri-motor-yacht-cruise-8-9hours-3.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">121ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/Image-3-scaled.jpg" target="_blank">/wp-content/uploads/2025/02/Image-3-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">171ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/wp-content/uploads/2025/02/aigina-moni-agistri-motor-yacht-cruise-8-9hours-1-scaled.jpg" target="_blank">/wp-content/uploads/2025/02/aigina-moni-agistri-motor-yacht-cruise-8-9hours-1-scaled.jpg</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#ef4444">❌ </td>
+      <td class="time" style="">—</td>
+      <td class="time ">239ms</td>
+      <td class="issues-cell"></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/author/athenssailing" target="_blank">/author/athenssailing</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">Athens Sailing, Author at Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Author: YXidPc73</td>
+      <td class="time" style="">1101</td>
+      <td class="time ">50ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-warn">2 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    <tr class="filterable-row">
+      <td class="url-cell"><a href="https://athenssailing.gr/author/yxidpc73" target="_blank">/author/yxidpc73</a></td>
+      <td><span class="badge badge-200">200</span></td>
+      <td style="max-width:200px;font-size:0.8rem;color:#e2e8f0">YXidPc73, Author at Athens Sailing</td>
+      <td style="font-size:0.75rem;color:#ef4444">❌ Missing</td>
+      <td style="font-size:0.8rem;color:#10b981">✅ Author: YXidPc73</td>
+      <td class="time" style="">1168</td>
+      <td class="time ">190ms</td>
+      <td class="issues-cell"><span class="issue-badge issue-error">Missing meta description</span> <span class="issue-badge issue-warn">2 image(s) missing alt text</span> <span class="issue-badge issue-info">No hreflang tags</span> <span class="issue-badge issue-info">No structured data (Schema.org)</span></td>
+    </tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- Duplicate Titles -->
+  <section id="sec-dup-titles">
+    <h2>🟡 Duplicate Title Tags <span class="count">0</span></h2>
+    <div class="all-clear">✅ No duplicate titles found.</div>
+  </section>
+
+  <!-- Duplicate Meta Descriptions -->
+  <section id="sec-dup-meta">
+    <h2>🟡 Duplicate Meta Descriptions <span class="count">1</span></h2>
+    
+      <div class="dup-block">
+        <div class="dup-value">"Experience high-speed exploration with the Rock 30ft RIB boat. Ideal for sea transfers, coastal cruises, or adrenaline-f…"</div>
+        <a class="dup-url" href="https://athenssailing.gr/seafighter-rib-30ft-summer" target="_blank">https://athenssailing.gr/seafighter-rib-30ft-summer</a><a class="dup-url" href="https://athenssailing.gr/princess-46-ft-motor-yacht" target="_blank">https://athenssailing.gr/princess-46-ft-motor-yacht</a><a class="dup-url" href="https://athenssailing.gr/azimut-58-ft-motor-yacht" target="_blank">https://athenssailing.gr/azimut-58-ft-motor-yacht</a>
+      </div>
+  </section>
+
+  <!-- Missing Titles -->
+  <section>
+    <h2>❌ Missing Title Tags <span class="count">0</span></h2>
+    <div class="all-clear">✅ All pages have title tags.</div>
+  </section>
+
+  <!-- Missing Meta Desc -->
+  <section>
+    <h2>❌ Missing Meta Descriptions <span class="count">12</span></h2>
+    
+    <div class="table-wrap"><table>
+    <thead><tr><th>URL</th><th>Title</th></tr></thead>
+    <tbody><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/2026/02/10/5-1-reasons-not-to-sail-with-a-catamaran-in-athens" target="_blank">https://athenssailing.gr/2026/02/10/5-1-reasons-not-to-sail-with-a-catamaran-in-athens</a></td><td style="font-size:0.82rem">5 + 1 Reasons Not to Sail with a Catamaran in Athens - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/2026/02/03/the-ultimate-luxury-family-travel-experience-in-athens" target="_blank">https://athenssailing.gr/2026/02/03/the-ultimate-luxury-family-travel-experience-in-athens</a></td><td style="font-size:0.82rem">The Ultimate Luxury Family Travel Experience in Athens - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/faq" target="_blank">https://athenssailing.gr/faq</a></td><td style="font-size:0.82rem">FAQ - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/privacy-policy" target="_blank">https://athenssailing.gr/privacy-policy</a></td><td style="font-size:0.82rem">Privacy Policy - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/cookies-policy" target="_blank">https://athenssailing.gr/cookies-policy</a></td><td style="font-size:0.82rem">Cookies policy - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/2025/03/20/athens-bachelor-bachelorette-parties-why-a-boat-cruise-is-a-game-changer" target="_blank">https://athenssailing.gr/2025/03/20/athens-bachelor-bachelorette-parties-why-a-boat-cruise-is-a-game-changer</a></td><td style="font-size:0.82rem">Athens Bachelor/Bachelorette Parties: Why a Boat Cruise is a Game-Changer - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/2025/02/21/5-reasons-why-sailing-in-athens-should-be-on-your-bucket-list-3" target="_blank">https://athenssailing.gr/2025/02/21/5-reasons-why-sailing-in-athens-should-be-on-your-bucket-list-3</a></td><td style="font-size:0.82rem">5 Instagrammable Spots in Athens: Strike a Pose! - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/2025/02/12/must-do-in-athens-a-blend-of-ancient-wonders-and-modern-delights" target="_blank">https://athenssailing.gr/2025/02/12/must-do-in-athens-a-blend-of-ancient-wonders-and-modern-delights</a></td><td style="font-size:0.82rem">Must-Do in Athens: A Blend of Ancient Wonders and Modern Delights - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/category/blog" target="_blank">https://athenssailing.gr/category/blog</a></td><td style="font-size:0.82rem">Blog Archives - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/2024/01/28/5-reasons-why-sailing-in-athens-should-be-on-your-bucket-list" target="_blank">https://athenssailing.gr/2024/01/28/5-reasons-why-sailing-in-athens-should-be-on-your-bucket-list</a></td><td style="font-size:0.82rem">5 Reasons Why Sailing in Athens Should Be on Your Bucket List - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/author/athenssailing" target="_blank">https://athenssailing.gr/author/athenssailing</a></td><td style="font-size:0.82rem">Athens Sailing, Author at Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/author/yxidpc73" target="_blank">https://athenssailing.gr/author/yxidpc73</a></td><td style="font-size:0.82rem">YXidPc73, Author at Athens Sailing</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <!-- Missing H1 -->
+  <section>
+    <h2>❌ Missing H1 Tags <span class="count">22</span></h2>
+    
+    <div class="table-wrap"><table>
+    <thead><tr><th>URL</th><th>Title</th></tr></thead>
+    <tbody><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/gallery" target="_blank">https://athenssailing.gr/gallery</a></td><td style="font-size:0.82rem">Gallery - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/lagoon-45-catamaran" target="_blank">https://athenssailing.gr/lagoon-45-catamaran</a></td><td style="font-size:0.82rem">LAGOON 45 CATAMARAN - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/seafighter-rib-30ft-summer" target="_blank">https://athenssailing.gr/seafighter-rib-30ft-summer</a></td><td style="font-size:0.82rem">Seafighter RIB 30ft- Summer - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/princess-46-ft-motor-yacht" target="_blank">https://athenssailing.gr/princess-46-ft-motor-yacht</a></td><td style="font-size:0.82rem">Princess 46 ft - Motor Yacht - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/cranchi-40-motor-yacht" target="_blank">https://athenssailing.gr/cranchi-40-motor-yacht</a></td><td style="font-size:0.82rem">CRANCHI 40 MOTOR YACHT - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/azimut-58-ft-motor-yacht" target="_blank">https://athenssailing.gr/azimut-58-ft-motor-yacht</a></td><td style="font-size:0.82rem">Azimut 58 ft - Motor Yacht - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/destinations/athens-riviera-catamaran-half-day-cruise" target="_blank">https://athenssailing.gr/destinations/athens-riviera-catamaran-half-day-cruise</a></td><td style="font-size:0.82rem">Athens Riviera Catamaran Half Day Cruise - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/destinations/athens-riviera-catamaran-half-day-or-full-day-cruise" target="_blank">https://athenssailing.gr/destinations/athens-riviera-catamaran-half-day-or-full-day-cruise</a></td><td style="font-size:0.82rem">Athens Riviera Catamaran Half Day or Full Day Cruise - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/destinations/athens-riviera-motor-yacht-half-day-cruise" target="_blank">https://athenssailing.gr/destinations/athens-riviera-motor-yacht-half-day-cruise</a></td><td style="font-size:0.82rem">Athens Riviera Motor Yacht Half Day Cruise - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/destinations/athens-riviera-cape-sounio-motor-yacht-full-day-cruise" target="_blank">https://athenssailing.gr/destinations/athens-riviera-cape-sounio-motor-yacht-full-day-cruise</a></td><td style="font-size:0.82rem">Athens Riviera & Cape Sounio Motor Yacht Full Day Cruise - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/destinations/aigina-moni-agistri-motor-yacht-cruise-8-9hours" target="_blank">https://athenssailing.gr/destinations/aigina-moni-agistri-motor-yacht-cruise-8-9hours</a></td><td style="font-size:0.82rem">Aigina - Moni- Agistri Motor Yacht Cruise (8/9hours) - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/destinations/private-rib-boat-cruise" target="_blank">https://athenssailing.gr/destinations/private-rib-boat-cruise</a></td><td style="font-size:0.82rem">Private Rib Boat Cruise - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/destinations/sea-transfers-with-a-rib-boat" target="_blank">https://athenssailing.gr/destinations/sea-transfers-with-a-rib-boat</a></td><td style="font-size:0.82rem">Sea Transfers with a RIB Boat - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/destinations/bespoke-cruise-designed-just-for-you" target="_blank">https://athenssailing.gr/destinations/bespoke-cruise-designed-just-for-you</a></td><td style="font-size:0.82rem">Bespoke Cruise , Designed Just for you - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/experiences/wedding-proposal-in-athens-say-yes-in-the-most-breathtaking-way" target="_blank">https://athenssailing.gr/experiences/wedding-proposal-in-athens-say-yes-in-the-most-breathtaking-way</a></td><td style="font-size:0.82rem">Wedding Proposal in Athens: Say "Yes" in the Most Breathtaking Way! - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/experiences/bachelor-bachelorette-party-in-athens-the-ultimate-yacht-experience" target="_blank">https://athenssailing.gr/experiences/bachelor-bachelorette-party-in-athens-the-ultimate-yacht-experience</a></td><td style="font-size:0.82rem">Bachelor & Bachelorette Party in Athens: The Ultimate Yacht Experience! - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/experiences/birthday-party-at-sea-celebrate-in-style-in-the-athenian-riviera" target="_blank">https://athenssailing.gr/experiences/birthday-party-at-sea-celebrate-in-style-in-the-athenian-riviera</a></td><td style="font-size:0.82rem">Birthday Party at Sea: Celebrate in Style in the Athenian Riviera! - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/experiences/corporate-events-in-athens-business-meets-luxury-at-sea" target="_blank">https://athenssailing.gr/experiences/corporate-events-in-athens-business-meets-luxury-at-sea</a></td><td style="font-size:0.82rem">Corporate Events in Athens: Business Meets Luxury at Sea - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/experiences/yoga-meditation-retreat-at-sea-reconnect-recharge-renew-in-athens" target="_blank">https://athenssailing.gr/experiences/yoga-meditation-retreat-at-sea-reconnect-recharge-renew-in-athens</a></td><td style="font-size:0.82rem">Yoga & Meditation Retreat at Sea: Reconnect, Recharge, Renew in Athens - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/experiences/massage-day-at-sea-pure-relaxation-ultimate-luxury-in-athens" target="_blank">https://athenssailing.gr/experiences/massage-day-at-sea-pure-relaxation-ultimate-luxury-in-athens</a></td><td style="font-size:0.82rem">Massage Day at Sea: Pure Relaxation, Ultimate Luxury in Athens - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/experiences/beauty-spa-cruise-in-athens-glow-unwind-at-sea" target="_blank">https://athenssailing.gr/experiences/beauty-spa-cruise-in-athens-glow-unwind-at-sea</a></td><td style="font-size:0.82rem">Beauty & Spa Cruise in Athens: Glow & Unwind at Sea - Athens Sailing</td></tr><tr class="filterable-row"><td class="url-cell"><a href="https://athenssailing.gr/experiences/divorce-party-on-a-boat-set-sail-for-a-fresh-start" target="_blank">https://athenssailing.gr/experiences/divorce-party-on-a-boat-set-sail-for-a-fresh-start</a></td><td style="font-size:0.82rem">Divorce Party on a Boat! - Set Sail for a Fresh Start - Athens Sailing</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <!-- Multiple H1s -->
+  <section>
+    <h2>⚠️ Multiple H1 Tags <span class="count">0</span></h2>
+    <div class="all-clear">✅ No pages with multiple H1 tags.</div>
+  </section>
+
+  <!-- Noindex Pages -->
+  <section>
+    <h2>⚠️ Noindex Pages <span class="count">0</span></h2>
+    <div class="all-clear">✅ No unintentional noindex pages found.</div>
+  </section>
+
+  <!-- Slow Pages -->
+  <section>
+    <h2>🐢 Slow Pages (&gt;3s) <span class="count">0</span></h2>
+    <div class="all-clear">✅ All pages respond under 3 seconds.</div>
+  </section>
+
+  <!-- Thin Content -->
+  <section>
+    <h2>📄 Thin Content (&lt;300 words) <span class="count">0</span></h2>
+    <div class="all-clear">✅ All pages have sufficient content.</div>
+  </section>
+
+  <div style="text-align:center;padding:40px;color:#475569;font-size:0.82rem;">
+    Generated by AISquad SEO Crawler | athenssailing.gr | 05/03/2026, 10:04:26
+  </div>
+</div>
+
+<script>
+function filterRows(val) {
+  const rows = document.querySelectorAll('.filterable-row');
+  const v = val.toLowerCase();
+  rows.forEach(r => {
+    r.style.display = r.textContent.toLowerCase().includes(v) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
